@@ -1,27 +1,16 @@
 <?php
-// Xử lý khi submit form
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-
-    // Nhúng file kết nối DB
     require_once "db_connect.php";
-
-    // Kiểm tra tồn tại dữ liệu trước khi lấy (tránh Warning)
     $fullname = $_POST["fullname"] ?? "";
     $student_code = $_POST["student_code"] ?? "";
     $email = $_POST["email"] ?? "";
-
-    // Câu lệnh INSERT dùng Prepared Statement
     $sql = "INSERT INTO students (fullname, student_code, email)
             VALUES (:fullname, :student_code, :email)";
 
     $stmt = $conn->prepare($sql);
-
-    // Gán giá trị cho các tham số
     $stmt->bindParam(":fullname", $fullname);
     $stmt->bindParam(":student_code", $student_code);
     $stmt->bindParam(":email", $email);
-
-    // Thực thi
     if ($stmt->execute()) {
         echo "<p style='color:green;'>Thêm sinh viên thành công!</p>";
     }

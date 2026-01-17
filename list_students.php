@@ -1,15 +1,8 @@
 <?php
-// Kết nối Database
 include "db_connect.php";
-
-// Câu lệnh SELECT
 $sql = "SELECT * FROM students";
-
-// Thực thi truy vấn
 $stmt = $conn->prepare($sql);
 $stmt->execute();
-
-// Lấy dữ liệu dưới dạng mảng kết hợp
 $students = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
